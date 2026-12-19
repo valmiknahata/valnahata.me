@@ -23,7 +23,7 @@ body {
   font-family: "Google Sans Flex", "Google Sans", Arial, Helvetica, sans-serif;
   font-size: clamp(15.5px, 1.1vw + 11px, 18px);
   line-height: 1.62;
-  color: var(--ink-2);
+  color: #000000;
   background: #ffffff;
   -webkit-font-smoothing: antialiased;
 }
@@ -45,7 +45,7 @@ body > * {
   font-family: "Google Sans Flex", "Google Sans", Arial, Helvetica, sans-serif;
   font-size: inherit;
   line-height: 1.62;
-  color: var(--ink-2);
+  color: #000000;
 }
 
 .contact-pills {
