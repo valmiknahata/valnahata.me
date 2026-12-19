@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/255f1m0wccaar.css","style"]
+:HL["/_next/static/chunks/0k6jh7hsbt7my.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap","style"]
-:HL["/images/gallery/oculus.jpg","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"challenge-expo","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"4T5tcArUyE5PB93soL3iy"}
+:HL["/images/gallery/metro-blur.jpg","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"challenge-expo","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"wjlWbpbHDqhXJa88qaPHt"}

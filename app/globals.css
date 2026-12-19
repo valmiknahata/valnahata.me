@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --ink: #111111;
   --ink-2: #444444;
   --ink-3: #666666;
@@ -255,23 +255,19 @@ a:focus-visible .contact-pill iconify-icon,
 }
 
 .bio a,
-.link-preview-wrap > a,
+.link-preview-wrap > a:not(.contact-pill),
 a.blue-link {
   position: relative;
   color: #1f4e8c;
-  text-decoration: underline;
-  text-decoration-color: rgba(31, 78, 140, 0.35);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  text-decoration-skip-ink: auto;
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 .bio a:hover,
-.link-preview-wrap > a:hover,
+.link-preview-wrap > a:not(.contact-pill):hover,
 a.blue-link:hover {
   color: #12325e;
-  text-decoration-color: rgba(18, 50, 94, 0.9);
+  text-decoration: none;
 }
 
 .link-preview-wrap {
@@ -354,6 +350,7 @@ a.blue-link:hover {
 }
 
 .preview-img-wrap {
+  display: block;
   position: relative;
   width: 100%;
   height: 110px;
@@ -617,4 +614,3 @@ a.blue-link:hover {
     padding: 0;
   }
 }
-
