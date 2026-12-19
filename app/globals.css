@@ -23,7 +23,7 @@ body {
   font-family: "Google Sans Flex", "Google Sans", Arial, Helvetica, sans-serif;
   font-size: clamp(15.5px, 1.1vw + 11px, 18px);
   line-height: 1.62;
-  color: #000000;
+  color: var(--ink-2);
   background: #ffffff;
   -webkit-font-smoothing: antialiased;
 }
@@ -45,7 +45,7 @@ body > * {
   font-family: "Google Sans Flex", "Google Sans", Arial, Helvetica, sans-serif;
   font-size: inherit;
   line-height: 1.62;
-  color: #000000;
+  color: var(--ink-2);
 }
 
 .contact-pills {
@@ -84,7 +84,7 @@ body > * {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink-2);
+  color: #000000;
   transition: color 0.16s ease;
 }
 
@@ -123,7 +123,7 @@ a:focus-visible .contact-pill .contact-pill-label-wrap,
 .contact-pill:hover iconify-icon,
 a:focus-visible .contact-pill iconify-icon,
 .contact-pill:focus-visible iconify-icon {
-  color: var(--ink);
+  color: #000000;
 }
 
 @media (max-width: 960px) {
