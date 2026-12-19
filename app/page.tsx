@@ -1,9 +1,21 @@
 "use client";
 
-import { useEffect } from "react";
-import { LightboxImage } from "./components/ImageLightbox";
+import { useEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
+import {
+  CheckIcon,
+  GitHubIcon,
+  GitLabIcon,
+  HuggingFaceIcon,
+  LinkedInIcon,
+  MailIcon,
+  ScholarIcon,
+  XIcon,
+} from "./components/ContactIcons";
 import LinkPreview from "./components/LinkPreview";
-import PolaroidGallery from "./components/PolaroidGallery";
+import PolaroidGallery, { LightboxImage } from "./components/PolaroidGallery";
+
+const EMAIL = "vnahata@ucsd.edu";
 
 const ESSAY_PHOTOS: LightboxImage[] = [
   {
@@ -14,12 +26,36 @@ const ESSAY_PHOTOS: LightboxImage[] = [
 ];
 
 export default function Home() {
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
   useEffect(() => {
     ESSAY_PHOTOS.forEach((photo) => {
       const img = new Image();
       img.src = photo.src;
     });
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
   }, []);
+
+  const handleEmailClick = async (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+      }, 1800);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
 
   return (
     <div style={{ width: "100%", minHeight: "100vh", background: "transparent" }}>
@@ -47,15 +83,16 @@ export default function Home() {
             style={{ marginTop: "0.15em", marginBottom: "1.4em" }}
           >
             <LinkPreview
-              href="mailto:vnahata@ucsd.edu"
-              linkClassName="contact-pill"
-              title="Email"
-              ariaLabel="Email"
+              href={`mailto:${EMAIL}`}
+              linkClassName={copied ? "contact-pill is-copied" : "contact-pill"}
+              title={copied ? "Copied email address" : "Copy email address"}
+              ariaLabel={copied ? "Copied email address" : "Copy email address"}
+              previewLabel={copied ? `Copied ${EMAIL}` : EMAIL}
+              onLinkClick={handleEmailClick}
             >
-              {/* @ts-ignore */}
-              <iconify-icon icon="lucide:mail" width="21" height="21" style={{ display: "block" }}></iconify-icon>
+              {copied ? <CheckIcon size={21} /> : <MailIcon size={21} />}
               <span className="contact-pill-label-wrap">
-                <span className="contact-pill-label">Email</span>
+                <span className="contact-pill-label">{copied ? "Copied" : "Email"}</span>
               </span>
             </LinkPreview>
 
@@ -66,8 +103,7 @@ export default function Home() {
               title="Google Scholar"
               ariaLabel="Google Scholar"
             >
-              {/* @ts-ignore */}
-              <iconify-icon icon="simple-icons:googlescholar" width="21" height="21" style={{ display: "block" }}></iconify-icon>
+              <ScholarIcon size={21} />
               <span className="contact-pill-label-wrap">
                 <span className="contact-pill-label">Scholar</span>
               </span>
@@ -80,8 +116,7 @@ export default function Home() {
               title="LinkedIn"
               ariaLabel="LinkedIn"
             >
-              {/* @ts-ignore */}
-              <iconify-icon icon="simple-icons:linkedin" width="20" height="20" style={{ display: "block" }}></iconify-icon>
+              <LinkedInIcon size={20} />
               <span className="contact-pill-label-wrap">
                 <span className="contact-pill-label">LinkedIn</span>
               </span>
@@ -94,8 +129,7 @@ export default function Home() {
               title="GitHub"
               ariaLabel="GitHub"
             >
-              {/* @ts-ignore */}
-              <iconify-icon icon="simple-icons:github" width="21" height="21" style={{ display: "block" }}></iconify-icon>
+              <GitHubIcon size={21} />
               <span className="contact-pill-label-wrap">
                 <span className="contact-pill-label">GitHub</span>
               </span>
@@ -108,8 +142,7 @@ export default function Home() {
               title="Hugging Face"
               ariaLabel="Hugging Face"
             >
-              {/* @ts-ignore */}
-              <iconify-icon icon="simple-icons:huggingface" width="21" height="21" style={{ display: "block" }}></iconify-icon>
+              <HuggingFaceIcon size={21} />
               <span className="contact-pill-label-wrap">
                 <span className="contact-pill-label">Hugging Face</span>
               </span>
@@ -122,8 +155,7 @@ export default function Home() {
               title="GitLab"
               ariaLabel="GitLab"
             >
-              {/* @ts-ignore */}
-              <iconify-icon icon="simple-icons:gitlab" width="20" height="20" style={{ display: "block" }}></iconify-icon>
+              <GitLabIcon size={20} />
               <span className="contact-pill-label-wrap">
                 <span className="contact-pill-label">GitLab</span>
               </span>
@@ -136,8 +168,7 @@ export default function Home() {
               title="X"
               ariaLabel="X"
             >
-              {/* @ts-ignore */}
-              <iconify-icon icon="simple-icons:x" width="19" height="19" style={{ display: "block" }}></iconify-icon>
+              <XIcon size={19} />
               <span className="contact-pill-label-wrap">
                 <span className="contact-pill-label">X</span>
               </span>

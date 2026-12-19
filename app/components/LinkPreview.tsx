@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CSSProperties, MouseEvent } from "react";
 import { LOCAL_PREVIEWS } from "../data/previews";
+import { MailIcon } from "./ContactIcons";
 
 function getDomain(url: string): string {
   try {
@@ -22,6 +23,8 @@ export default function LinkPreview({
   ariaLabel,
   title,
   target,
+  onLinkClick,
+  previewLabel,
 }: {
   href: string;
   domain?: string;
@@ -31,6 +34,8 @@ export default function LinkPreview({
   ariaLabel?: string;
   title?: string;
   target?: string;
+  onLinkClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
+  previewLabel?: string;
 }) {
   const [hovered, setHovered] = useState(false);
   const [pos, setPos] = useState({ x: 0, y: 0 });
@@ -38,7 +43,7 @@ export default function LinkPreview({
 
   const isMailto = href.startsWith("mailto:");
   const isInternal = href.startsWith("/");
-  const isContactPill = linkClassName === "contact-pill";
+  const isContactPill = Boolean(linkClassName?.includes("contact-pill"));
   const displayDomain = isMailto
     ? href.replace(/^mailto:/, "")
     : domain ?? getDomain(isInternal ? `https://valnahata.me${href}` : href);
@@ -80,6 +85,7 @@ export default function LinkPreview({
           className={className}
           title={title}
           aria-label={ariaLabel}
+          onClick={onLinkClick}
         >
           {children}
         </Link>
@@ -92,6 +98,7 @@ export default function LinkPreview({
           className={className}
           title={title}
           aria-label={ariaLabel}
+          onClick={onLinkClick}
         >
           {children}
         </a>
@@ -116,9 +123,10 @@ export default function LinkPreview({
         <span className="preview-img-wrap">
           {isMailto ? (
             <span className="preview-body">
-              {/* @ts-ignore */}
-              <iconify-icon icon="lucide:mail" width="26" height="26" style={{ display: "block", color: "#444" }}></iconify-icon>
-              <span className="preview-domain-label">{displayDomain}</span>
+              <span style={{ color: "#444444", display: "block" }}>
+                <MailIcon size={26} />
+              </span>
+              <span className="preview-domain-label">{previewLabel ?? displayDomain}</span>
             </span>
           ) : localPreview && !failed ? (
             <img
@@ -132,7 +140,7 @@ export default function LinkPreview({
           ) : (
             <span className="preview-body">
               <img src={faviconUrl} alt="" className="preview-favicon" loading="eager" />
-              <span className="preview-domain-label">{displayDomain}</span>
+              <span className="preview-domain-label">{previewLabel ?? displayDomain}</span>
             </span>
           )}
         </span>

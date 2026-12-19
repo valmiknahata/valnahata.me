@@ -1,18 +1,18 @@
 "use client";
 
 import React from "react";
-import { LightboxImage } from "./ImageLightbox";
+
+export type LightboxImage = {
+  src: string;
+  alt: string;
+  caption: string;
+};
 
 interface PolaroidGalleryProps {
   photos: LightboxImage[];
-  startIndex?: number;
-  onPhotoClick?: (globalIndex: number) => void;
-  rotations?: number[];
 }
 
-export default function PolaroidGallery({
-  photos,
-}: PolaroidGalleryProps) {
+export default function PolaroidGallery({ photos }: PolaroidGalleryProps) {
   return (
     <div className="polaroid-gallery-wrapper">
       <div className={`polaroid-row polaroid-row-${photos.length}`}>
