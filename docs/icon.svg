@@ -1,0 +1,14 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .ink { fill: #111111; }
+    .line { stroke: #111111; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #f2f2f2; }
+      .line { stroke: #f2f2f2; }
+    }
+  </style>
+  <path class="ink" d="M31 10 L31 39 L15 39 Z"/>
+  <path class="ink" d="M35 16 L35 39 L50 39 Z" opacity="0.58"/>
+  <path class="ink" d="M9 43 H55 L48 51 H16 Z"/>
+  <line class="line" x1="8" y1="56" x2="56" y2="56" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

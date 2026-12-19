@@ -4,6 +4,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Valmik Nahata",
   description: "AI researcher, UC San Diego",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
