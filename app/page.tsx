@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { MouseEvent } from "react";
+import { useEffect } from "react";
 import {
-  CheckIcon,
   GitHubIcon,
   GitLabIcon,
   HuggingFaceIcon,
@@ -15,8 +13,6 @@ import {
 import LinkPreview from "./components/LinkPreview";
 import PolaroidGallery, { LightboxImage } from "./components/PolaroidGallery";
 
-const EMAIL = "vnahata@ucsd.edu";
-
 const ESSAY_PHOTOS: LightboxImage[] = [
   {
     src: "/images/gallery/metro-blur.jpg",
@@ -26,36 +22,12 @@ const ESSAY_PHOTOS: LightboxImage[] = [
 ];
 
 export default function Home() {
-  const [copied, setCopied] = useState(false);
-  const copyTimerRef = useRef<number | null>(null);
-
   useEffect(() => {
     ESSAY_PHOTOS.forEach((photo) => {
       const img = new Image();
       img.src = photo.src;
     });
-    return () => {
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current);
-      }
-    };
   }, []);
-
-  const handleEmailClick = async (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current);
-      }
-      copyTimerRef.current = window.setTimeout(() => {
-        setCopied(false);
-      }, 1800);
-    } catch {
-      window.location.href = `mailto:${EMAIL}`;
-    }
-  };
 
   return (
     <div style={{ width: "100%", minHeight: "100vh", background: "transparent" }}>
@@ -83,16 +55,14 @@ export default function Home() {
             style={{ marginTop: "0.15em", marginBottom: "1.4em" }}
           >
             <LinkPreview
-              href={`mailto:${EMAIL}`}
-              linkClassName={copied ? "contact-pill is-copied" : "contact-pill"}
-              title={copied ? "Copied email address" : "Copy email address"}
-              ariaLabel={copied ? "Copied email address" : "Copy email address"}
-              previewLabel={copied ? `Copied ${EMAIL}` : EMAIL}
-              onLinkClick={handleEmailClick}
+              href="mailto:vnahata@ucsd.edu"
+              linkClassName="contact-pill"
+              title="Email"
+              ariaLabel="Email"
             >
-              {copied ? <CheckIcon size={21} /> : <MailIcon size={21} />}
+              <MailIcon size={21} />
               <span className="contact-pill-label-wrap">
-                <span className="contact-pill-label">{copied ? "Copied" : "Email"}</span>
+                <span className="contact-pill-label">Email</span>
               </span>
             </LinkPreview>
 

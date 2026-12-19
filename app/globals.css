@@ -105,7 +105,6 @@ body > * {
 }
 
 .contact-pill:hover,
-.contact-pill.is-copied,
 a:focus-visible .contact-pill,
 .contact-pill:focus-visible {
   padding: 0 15px 0 12px;
@@ -114,7 +113,6 @@ a:focus-visible .contact-pill,
 }
 
 .contact-pill:hover .contact-pill-label-wrap,
-.contact-pill.is-copied .contact-pill-label-wrap,
 a:focus-visible .contact-pill .contact-pill-label-wrap,
 .contact-pill:focus-visible .contact-pill-label-wrap {
   grid-template-columns: 1fr;
@@ -123,7 +121,6 @@ a:focus-visible .contact-pill .contact-pill-label-wrap,
 }
 
 .contact-pill:hover svg,
-.contact-pill.is-copied svg,
 a:focus-visible .contact-pill svg,
 .contact-pill:focus-visible svg {
   color: #000000;
