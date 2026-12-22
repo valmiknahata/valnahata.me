@@ -633,6 +633,7 @@ a.blue-link:hover {
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
   cursor: help;
+  touch-action: manipulation;
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
@@ -647,7 +648,7 @@ a.blue-link:hover {
   position: absolute;
   left: 50%;
   bottom: calc(100% + 9px);
-  transform: translateX(-50%) translateY(4px);
+  transform: translateX(calc(-50% + var(--info-shift, 0px))) translateY(4px);
   width: 296px;
   max-width: calc(100vw - 32px);
   padding: 8px 11px;
@@ -678,5 +679,5 @@ a.blue-link:hover {
 .info-card.is-visible {
   opacity: 1;
   pointer-events: auto;
-  transform: translateX(-50%) translateY(0);
+  transform: translateX(calc(-50% + var(--info-shift, 0px))) translateY(0);
 }

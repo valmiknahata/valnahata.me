@@ -40,7 +40,7 @@ export default function Home() {
           </p>
 
           <p className="bio" style={{ margin: "0 0 1.45em 0" }}>
-            I study Data Science at UC San Diego and have worked on clinical AI at Mass General and Dartmouth Health. Recently I co-authored{" "}
+            I study Data Science at UC San Diego and have worked on applied AI at Mass General and Dartmouth Health. Recently I co-authored{" "}
             <LinkPreview href="https://nahatav.github.io/simple-features-ai-control/">
               Simple Features Beat Most AI Control Monitors
             </LinkPreview>{" "}

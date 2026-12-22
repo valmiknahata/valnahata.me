@@ -18,6 +18,9 @@ function InfoPopover({
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const [shiftX, setShiftX] = useState(0);
+  const wrapRef = useRef<HTMLSpanElement | null>(null);
+  const cardRef = useRef<HTMLSpanElement | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const clearCloseTimer = () => {
@@ -29,12 +32,61 @@ function InfoPopover({
 
   useEffect(() => clearCloseTimer, []);
 
-  const handleMouseEnter = () => {
+  useEffect(() => {
+    if (!open) return;
+
+    const updateShift = () => {
+      const wrap = wrapRef.current;
+      const card = cardRef.current;
+      if (!wrap) return;
+      const wrapRect = wrap.getBoundingClientRect();
+      const cardWidth = card?.offsetWidth || 296;
+      const center = wrapRect.left + wrapRect.width / 2;
+      const pad = 16;
+      const leftEdge = center - cardWidth / 2;
+      const rightEdge = center + cardWidth / 2;
+      let delta = 0;
+      if (leftEdge < pad) {
+        delta = pad - leftEdge;
+      } else if (rightEdge > window.innerWidth - pad) {
+        delta = window.innerWidth - pad - rightEdge;
+      }
+      setShiftX(Math.round(delta));
+    };
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        clearCloseTimer();
+        setOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        clearCloseTimer();
+        setOpen(false);
+      }
+    };
+
+    updateShift();
+    window.addEventListener("resize", updateShift);
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("resize", updateShift);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  const handlePointerEnter = (e: React.PointerEvent<HTMLSpanElement>) => {
+    if (e.pointerType !== "mouse") return;
     clearCloseTimer();
     setOpen(true);
   };
 
-  const handleMouseLeave = () => {
+  const handlePointerLeave = (e: React.PointerEvent<HTMLSpanElement>) => {
+    if (e.pointerType !== "mouse") return;
     clearCloseTimer();
     closeTimerRef.current = setTimeout(() => {
       setOpen(false);
@@ -43,12 +95,18 @@ function InfoPopover({
 
   return (
     <span
+      ref={wrapRef}
       className="info-popover-wrap"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      onFocus={() => {
-        clearCloseTimer();
-        setOpen(true);
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      onFocus={(e) => {
+        if (
+          e.target instanceof HTMLElement &&
+          e.target.matches(":focus-visible")
+        ) {
+          clearCloseTimer();
+          setOpen(true);
+        }
       }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
@@ -70,7 +128,9 @@ function InfoPopover({
         {trigger}
       </button>
       <span
+        ref={cardRef}
         className={`info-card${open ? " is-visible" : ""}`}
+        style={{ ["--info-shift" as string]: `${shiftX}px` }}
         role="tooltip"
       >
         {children}
