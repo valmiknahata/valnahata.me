@@ -10,8 +10,10 @@ import {
   ScholarIcon,
   XIcon,
 } from "./components/ContactIcons";
+import CitationStrip from "./components/CitationStrip";
 import LinkPreview from "./components/LinkPreview";
 import PolaroidGallery, { LightboxImage } from "./components/PolaroidGallery";
+import { CITATION_PROFILES } from "./data/citations";
 
 const ESSAY_PHOTOS: LightboxImage[] = [
   {
@@ -42,7 +44,8 @@ export default function Home() {
             <LinkPreview href="https://nahatav.github.io/simple-features-ai-control/">
               Simple Features Beat Most AI Control Monitors
             </LinkPreview>{" "}
-            (NeurIPS 2026 EvoRobust) and MAESTRO4IHL (NeurIPS 2026 AI for Peace), and I contribute to open AI evaluation efforts across benchmarks, datasets, and standards.
+            (EvoRobust @ NeurIPS 2026) and MAESTRO4IHL (AI for Peace @ NeurIPS 2026), and I contribute to open AI evaluation efforts across benchmarks, datasets, and standards.{" "}
+            <CitationStrip />
           </p>
 
           <p className="bio" style={{ margin: "0 0 0.55em 0" }}>
@@ -67,19 +70,6 @@ export default function Home() {
             </LinkPreview>
 
             <LinkPreview
-              href="https://scholar.google.com/citations?user=nv1ym54AAAAJ"
-              domain="scholar.google.com"
-              linkClassName="contact-pill"
-              title="Google Scholar"
-              ariaLabel="Google Scholar"
-            >
-              <ScholarIcon size={21} />
-              <span className="contact-pill-label-wrap">
-                <span className="contact-pill-label">Scholar</span>
-              </span>
-            </LinkPreview>
-
-            <LinkPreview
               href="https://linkedin.com/in/valmiknahata"
               domain="linkedin.com"
               linkClassName="contact-pill"
@@ -89,6 +79,19 @@ export default function Home() {
               <LinkedInIcon size={20} />
               <span className="contact-pill-label-wrap">
                 <span className="contact-pill-label">LinkedIn</span>
+              </span>
+            </LinkPreview>
+
+            <LinkPreview
+              href="https://x.com/valmiknahata"
+              domain="x.com"
+              linkClassName="contact-pill"
+              title="X"
+              ariaLabel="X"
+            >
+              <XIcon size={19} />
+              <span className="contact-pill-label-wrap">
+                <span className="contact-pill-label">X</span>
               </span>
             </LinkPreview>
 
@@ -132,15 +135,15 @@ export default function Home() {
             </LinkPreview>
 
             <LinkPreview
-              href="https://x.com/valmiknahata"
-              domain="x.com"
+              href={CITATION_PROFILES[0].href}
+              domain={CITATION_PROFILES[0].domain}
               linkClassName="contact-pill"
-              title="X"
-              ariaLabel="X"
+              title="Google Scholar"
+              ariaLabel="Google Scholar"
             >
-              <XIcon size={19} />
+              <ScholarIcon size={21} />
               <span className="contact-pill-label-wrap">
-                <span className="contact-pill-label">X</span>
+                <span className="contact-pill-label">Google Scholar</span>
               </span>
             </LinkPreview>
           </div>
