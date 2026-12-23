@@ -1,0 +1,87 @@
+{
+  "totalWorks": 8,
+  "totalCitations": 17,
+  "updatedAt": "2026-12-23T00:00:00.000Z",
+  "works": [
+    {
+      "id": "crab-pulsar",
+      "shortTitle": "Crab Pulsar Giant Pulse Rates",
+      "matchKeys": [
+        "crab pulsar"
+      ],
+      "scholar": 8,
+      "openalex": 9,
+      "s2": 5
+    },
+    {
+      "id": "ltb",
+      "shortTitle": "Last Translation Benchmark",
+      "matchKeys": [
+        "last translation benchmark"
+      ],
+      "scholar": 0,
+      "openalex": 6,
+      "s2": 0
+    },
+    {
+      "id": "triangle-counting",
+      "shortTitle": "Cover Edge-Based Triangle Counting",
+      "matchKeys": [
+        "triangle counting"
+      ],
+      "scholar": 2,
+      "openalex": 1,
+      "s2": 1
+    },
+    {
+      "id": "simple-features",
+      "shortTitle": "Simple Features Beat Most AI Control Monitors",
+      "matchKeys": [
+        "simple features beat most ai control monitors"
+      ],
+      "scholar": 0,
+      "openalex": 0,
+      "s2": 0
+    },
+    {
+      "id": "maestro4ihl",
+      "shortTitle": "MAESTRO4IHL",
+      "matchKeys": [
+        "maestro4ihl"
+      ],
+      "scholar": 0,
+      "openalex": 0,
+      "s2": 0
+    },
+    {
+      "id": "hydroturing",
+      "shortTitle": "HydroTuring",
+      "matchKeys": [
+        "hydroturing"
+      ],
+      "scholar": 0,
+      "openalex": 0,
+      "s2": 0
+    },
+    {
+      "id": "transformative-ai",
+      "shortTitle": "Early Economic Impacts of Transformative AI",
+      "matchKeys": [
+        "early economic impacts of transformative ai"
+      ],
+      "scholar": 0,
+      "openalex": 0,
+      "s2": 0
+    },
+    {
+      "id": "pathology-rag",
+      "shortTitle": "RAG for Pathology Reports",
+      "matchKeys": [
+        "retrieval augmented generation for pathology reports"
+      ],
+      "scholar": 0,
+      "openalex": 0,
+      "s2": 0
+    }
+  ]
+}
