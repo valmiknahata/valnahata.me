@@ -681,3 +681,13 @@ a.blue-link:hover {
   pointer-events: auto;
   transform: translateX(calc(-50% + var(--info-shift, 0px))) translateY(0);
 }
+
+.info-card a {
+  color: #1f4e8c;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.info-card a:hover {
+  color: #12325e;
+}

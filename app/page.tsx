@@ -36,7 +36,7 @@ export default function Home() {
       <section className="section-essay">
         <div className="essay-content">
           <p className="bio" style={{ margin: "0 0 1.45em 0" }}>
-            I&apos;m Valmik Nahata, though most people know me as Val. I&apos;m an instaurator, and I research machine intelligence for science. Science was built by finite, extraordinary minds, each handing its unfinished work to the next. Systems that reason alongside us can hold that work whole, so a problem need not outlast the people who began it.
+            I&apos;m Valmik Nahata, though most people know me as Val. I&apos;m an instaurator, and I research machine intelligence for science. Science was built by finite, extraordinary minds, each handing its unfinished work to the next. If machines can hold that thought intact, we stop losing a lifetime&apos;s intuition with every generation.
           </p>
 
           <p className="bio" style={{ margin: "0 0 1.45em 0" }}>
@@ -44,7 +44,7 @@ export default function Home() {
             <LinkPreview href="https://nahatav.github.io/simple-features-ai-control/">
               Simple Features Beat Most AI Control Monitors
             </LinkPreview>{" "}
-            (EvoRobust @ NeurIPS 2026) and MAESTRO4IHL (AI for Peace @ NeurIPS 2026), and I contribute to open AI evaluation efforts across benchmarks, datasets, and standards.{" "}
+            and MAESTRO4IHL, presented at the EvoRobust and AI for Peace workshops at NeurIPS 2026. I also contribute to open AI evaluation efforts across benchmarks, datasets, and standards at scale.{" "}
             <CitationStrip />
           </p>
 
