@@ -242,7 +242,7 @@ export default function CitationStrip() {
 
   return (
     <>
-      To this date, {totalWorks} works and {totalCitations} citations are{" "}
+      To date, {totalWorks} works and {totalCitations} citations are{" "}
       <InfoPopover
         trigger="indexed"
         label="Sources and how works and citations are calculated"
