@@ -1,12 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  CANONICAL_WORKS,
-  CanonicalWork,
-  CITATION_PROFILES,
-  EXTRA_STATS,
-} from "../data/citations";
+import citationSnapshot from "../../public/citations.json";
+import { CITATION_PROFILES, EXTRA_STATS } from "../data/citations";
+
+interface IndexedWork {
+  id: string;
+  shortTitle: string;
+  matchKeys: string[];
+  scholar: number;
+  openalex: number;
+  s2: number;
+}
 
 function InfoPopover({
   trigger,
@@ -144,8 +149,15 @@ function normalizeTitle(t: string): string {
 }
 
 export default function CitationStrip() {
-  const [works, setWorks] = useState<CanonicalWork[]>(() =>
-    CANONICAL_WORKS.map((w) => ({ ...w }))
+  const [works, setWorks] = useState<IndexedWork[]>(() =>
+    citationSnapshot.works.map((w) => ({
+      id: w.id,
+      shortTitle: w.shortTitle,
+      matchKeys: [...w.matchKeys],
+      scholar: Number(w.scholar) || 0,
+      openalex: Number(w.openalex) || 0,
+      s2: Number(w.s2) || 0,
+    }))
   );
 
   useEffect(() => {
@@ -174,15 +186,6 @@ export default function CitationStrip() {
               id: `${source}-${norm.slice(0, 24).replace(/\s+/g, "-")}`,
               shortTitle: item.title,
               matchKeys: [norm],
-              year: new Date().getFullYear(),
-              venue:
-                source === "openalex"
-                  ? "OpenAlex"
-                  : source === "s2"
-                  ? "Semantic Scholar"
-                  : source === "orcid"
-                  ? "ORCID"
-                  : "Google Scholar",
               scholar: 0,
               openalex: 0,
               s2: 0,
@@ -240,8 +243,6 @@ export default function CitationStrip() {
               id: item.id || `snap-${keys[0].slice(0, 24).replace(/\s+/g, "-")}`,
               shortTitle: item.shortTitle || keys[0],
               matchKeys: keys,
-              year: new Date().getFullYear(),
-              venue: "Indexed",
               scholar: 0,
               openalex: 0,
               s2: 0,
