@@ -1,7 +1,7 @@
 {
   "totalWorks": 8,
-  "totalCitations": 18,
-  "updatedAt": "2026-12-26T16:43:41.465Z",
+  "totalCitations": 19,
+  "updatedAt": "2026-12-27T17:12:32.365Z",
   "works": [
     {
       "id": "crab-pulsar",
@@ -40,7 +40,7 @@
         "simple features beat most ai control monitors"
       ],
       "scholar": 1,
-      "openalex": 1,
+      "openalex": 2,
       "s2": 0
     },
     {
