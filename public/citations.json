@@ -1,7 +1,7 @@
 {
   "totalWorks": 8,
   "totalCitations": 19,
-  "updatedAt": "2026-12-27T17:12:32.365Z",
+  "updatedAt": "2026-12-28T02:32:54.368Z",
   "works": [
     {
       "id": "crab-pulsar",
@@ -41,7 +41,7 @@
       ],
       "scholar": 1,
       "openalex": 2,
-      "s2": 0
+      "s2": 1
     },
     {
       "id": "maestro4ihl",
