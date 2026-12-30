@@ -1,7 +1,7 @@
 {
   "totalWorks": 8,
-  "totalCitations": 19,
-  "updatedAt": "2026-12-28T21:16:52.489Z",
+  "totalCitations": 20,
+  "updatedAt": "2026-12-30T18:11:55.112Z",
   "works": [
     {
       "id": "crab-pulsar",
@@ -20,7 +20,7 @@
         "last translation benchmark"
       ],
       "scholar": 0,
-      "openalex": 6,
+      "openalex": 7,
       "s2": 0
     },
     {
