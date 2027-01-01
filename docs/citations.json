@@ -1,7 +1,7 @@
 {
   "totalWorks": 8,
   "totalCitations": 20,
-  "updatedAt": "2026-12-30T18:11:55.112Z",
+  "updatedAt": "2027-01-01T03:26:32.725Z",
   "works": [
     {
       "id": "crab-pulsar",
@@ -31,7 +31,7 @@
       ],
       "scholar": 2,
       "openalex": 1,
-      "s2": 1
+      "s2": 2
     },
     {
       "id": "simple-features",
